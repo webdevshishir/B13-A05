@@ -37,7 +37,151 @@
     <!-- favicon -->
      <link rel="shortcut icon" href="./assets/fav.png" type="image/x-icon">
   </head>
-<body>
-    
+<body class="bg-base-200">
+  <header>
+    <nav class="bg-base-100 shadow-sm py-2">
+      <div class="navbar w-11/12 mx-auto">
+        <div class="flex-1">
+          <a href="./home.html" class="btn btn-ghost text-xl gap-2">
+            <img class="max-w-10" src="./assets/github-logo.png" alt="" />
+            GitHub Issues Tracker
+          </a>
+        </div>
+        <div class="flex gap-3 items-center">
+          <input
+            id="srcIssue"
+            type="text"
+            placeholder="🔍 Search Issues..."
+            class="input input-bordered w-24 md:w-auto"
+          />
+          <div class="flex gap-2">
+            <button id="btnSearch" class="btn btn-primary">Search</button>
+            <button id="btnLogout" class="btn btn-primary">
+              <i
+                class="fa-solid fa-arrow-right-from-bracket"
+                style="color: rgb(116, 192, 252)"
+              ></i>
+              LogOut
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainSection" class="mt-12 w-11/12 mx-auto space-y-4">
+    <!-- Filtered Buttons Section -->
+    <section class="shadow-sm">
+      <div class="buttons p-5 bg-base-100 rounded-md flex gap-2 flex-wrap">
+        <button
+          onclick="switchTab('btnAll')"
+          id="btnAll"
+          class="btn px-6 bg-primary text-white"
+        >
+          All
+        </button>
+        <button onclick="switchTab('btnOpen')" id="btnOpen" class="btn px-6">
+          Open
+        </button>
+        <button
+          onclick="switchTab('btnClosed')"
+          id="btnClosed"
+          class="btn px-6"
+        >
+          Closed
+        </button>
+      </div>
+    </section>
+
+    <!-- GitHub Total Issue Section -->
+    <section class="shadow-sm">
+      <div
+        class="flex p-5 bg-base-100 rounded-md items-center justify-between"
+      >
+        <div class="flex gap-4 items-center">
+          <div class="border-blue-200 rounded-full border-8 p-1">
+            <img src="./assets/Aperture.png" alt="" />
+          </div>
+          <div class="space-y-1">
+            <h2 class="text-2xl font-semibold">
+              <span id="totalIssues">0</span> Issues
+            </h2>
+            <p>Track and manage your project issues</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <p>🟢 Open</p>
+          <p>🟣 Closed</p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="cardsContainer"
+      class="p-5 bg-base-100 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+    >
+      <div id="spinner" class="hidden justify-center items-center col-span-3">
+        <span class="loading loading-dots loading-xl"></span>
+      </div>
+    </section>
+
+    <section>
+      <button class="btn hidden" onclick="my_modal_5.showModal()">
+        open modal
+      </button>
+
+      <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box p-6">
+          <div class="space-y-5">
+            <h2 id="cardTitle" class="text-xl font-bold"></h2>
+
+            <ul class="flex gap-5 list-disc">
+              <li id="cardStatus" class="badge text-white rounded-full"></li>
+              <li id="cardAuthor1"></li>
+              <li id="date"></li>
+            </ul>
+
+            <div class="flex gap-2 flex-wrap">
+              <p
+                id="cardLabel1"
+                class="badge badge-outline bg-[#e1acacab] badge-secondary"
+              ></p>
+              <p
+                id="cardLabel2"
+                class="badge badge-outline bg-[#ddd3ac] text-[#D97706]"
+              ></p>
+            </div>
+
+            <p id="cardDescription" class="text-[#8b9db6]">
+              The navigation menu doesn't collapse properly on mobile devices.
+              Need to fix the responsive behavior.
+            </p>
+
+            <div class="flex gap-20">
+              <div class="space-y-1">
+                <p class="text-[#8b9db6]">Assignee:</p>
+                <p id="cardAuthor" class="font-semibold"></p>
+              </div>
+              <div class="space-y-1">
+                <p class="text-[#8b9db6]">Priority:</p>
+                <p
+                  id="cardPriority"
+                  class="badge bg-[#ce4a4a] rounded-full text-white"
+                ></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-action mt-4">
+            <form method="dialog">
+              <button class="btn bg-primary text-white">Close</button>
+            </form>
+          </div>
+        </div>
+      </dialog>
+    </section>
+  </main>
+
+  <script src="./home.js"></script>
 </body>
 </html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- StyleSheet and Title -->
+    <title>GitHub Issue Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- G-Font & FontAwesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- DaisyUI && Tailwind CDN  -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- favIcon -->
+     <link rel="shortcut icon" href="./assets/fav.png" type="image/x-icon">
+  </head>
+<body class="bg-base-200">
+  <main class="max-w-md mx-auto min-h-screen flex justify-center items-center">
+    
+    <div class="card bg-base-100 w-96 shadow-2xl p-8">
+      
+      <!-- Header -->
+      <div class="space-y-4 text-center">
+        <img class="mx-auto w-16" src="./assets/github-logo.png" alt="GitHub Logo" />
+
+        <div>
+          <h2 class="text-2xl font-semibold">GitHub Issues Tracker</h2>
+          <p class="text-gray-500 text-sm">
+            Sign in to manage your issuesy
+          </p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="card-body px-0">
+        <fieldset class="space-y-4">
+          
+          <!-- Username -->
+          <div>
+            <label class="text-sm font-medium">Username</label>
+            <input
+              id="username"
+              type="text"
+              placeholder="Enter your username"
+              class="input input-md w-full"
+            />
+            <p class=" text-blue-500 mt-1">Default: admin</p>
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label class=" font-medium">Password</label>
+            <div class="relative">
+              <input
+               value="admin123"
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                class="input input-md w-full "
+              />
+              <button
+                type="button"
+                id="showPassword"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+              >
+                <i id="eye" class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <p class="text-xs text-blue-500 mt-1">Default: admin123</p>
+          </div>
+
+          <!-- Login Button -->
+          <button id="signIn-btn" class="btn btn-primary w-full">
+            Log In
+          </button>
+
+        </fieldset>
+      </div>
+
+      <!-- Divider -->
+      <div class="flex items-center my-4">
+        <div class="flex-grow border-t border-gray-300"></div>
+
+
+
+        <span class="mx-3 text-gray-400 text-sm">or</span>
+
+
+
+        <div class="flex-grow border-t border-gray-300"></div>
+      </div>
+
+      <!-- Demo Credentials -->
+      <div class="text-center">
+
+
+        <p class="text-gray-500 text-sm">Demo Credentials:</p>
+        <div class="mt-3 bg-gray-100 px-6 py-3 rounded-lg text-sm">
+          <p><strong>Username:</strong> admin</p>
+          <p><strong>Password:</strong> admin123</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+   <section class="modal">
+      
+
+      <button class="btn" onclick="my_modal_2.showModal()">open modal</button>
+      <dialog id="my_modal_2" class="modal">
+        <div class="modal-box">
+
+
+          <h3 id="title" class="text-lg font-extrabold text-red-500"></h3>
+          <p id="msg" class="py-5"></p>
+
+
+          <div class="modal-action">
+            <form method="dialog">
+              
+
+
+              <button class="btn">Close</button>
+            </form>
+          </div>
+        </div>
+        <form method="dialog" class="modal-backdrop">
+          <button>close</button>
+        </form>
+      </dialog>
+    </section>
+
+  <script src="./index.js"></script>
+</body>
+</html>
